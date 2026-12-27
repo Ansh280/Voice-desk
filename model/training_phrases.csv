@@ -1,0 +1,288 @@
+label,phrase
+create,create a ticket for {topic}
+create,create a {level} priority ticket for {topic}
+create,make a ticket about {topic}
+create,make me a new ticket for {topic}
+create,add a ticket for {topic}
+create,add {topic} to the ticket list
+create,open a ticket for {topic}
+create,open a new {level} priority ticket about {topic}
+create,raise a ticket for {topic}
+create,raise a {level} ticket for {topic} and assign it to {name}
+create,log a ticket about {topic}
+create,log {topic} as a new ticket
+create,file a ticket about {topic}
+create,submit a new ticket for {topic}
+create,start a new ticket for {topic}
+create,new ticket for {topic}
+create,new {level} priority ticket {topic}
+create,we need a ticket for {topic}
+create,i want to report {topic}
+create,i would like to raise an issue about {topic}
+create,can you create a ticket saying {topic}
+create,could you make a ticket for {topic} please
+create,please log {topic}
+create,there is a problem with {topic} so make a ticket
+create,a customer reported {topic} please add a ticket
+create,register a new issue for {topic}
+create,write a ticket for {topic}
+create,set up a ticket for {topic}
+create,create an issue about {topic} for {name}
+create,get a ticket going for {topic}
+assign,assign {t} to {name}
+assign,please assign {t} to {name}
+assign,reassign {t} to {name}
+assign,give {t} to {name}
+assign,give {name} {t}
+assign,hand {t} over to {name}
+assign,move {t} to {name}
+assign,pass {t} to {name}
+assign,send {t} to {name}
+assign,put {name} on {t}
+assign,let {name} handle {t}
+assign,let {name} take {t}
+assign,have {name} look at {t}
+assign,get {name} to work on {t}
+assign,ask {name} to take {t}
+assign,{name} should take {t}
+assign,{name} will handle {t}
+assign,{name} can work on {t}
+assign,{name} is taking {t}
+assign,make {name} responsible for {t}
+assign,make {name} the assignee of {t}
+assign,set the assignee of {t} to {name}
+assign,change the owner of {t} to {name}
+assign,{t} should go to {name}
+assign,{t} is for {name}
+assign,{t} belongs to {name} now
+assign,i want {name} to own {t}
+assign,can you give {t} to {name}
+assign,could {name} take over {t}
+assign,delegate {t} to {name}
+unassign,unassign {t}
+unassign,please unassign {t}
+unassign,unassign {name} from {t}
+unassign,remove {name} from {t}
+unassign,remove the assignee from {t}
+unassign,take {name} off {t}
+unassign,take the owner off {t}
+unassign,clear the owner of {t}
+unassign,make {t} unassigned
+unassign,set {t} to unassigned
+unassign,{t} should be unassigned
+unassign,{t} should not belong to anyone
+unassign,{t} has no owner now
+unassign,no one should own {t}
+unassign,nobody is working on {t}
+unassign,{name} can not do {t} any more so unassign it
+unassign,{name} is not handling {t} any more
+unassign,{name} should come off {t}
+unassign,release {t} from {name}
+unassign,free up {t}
+unassign,leave {t} unassigned
+unassign,put {t} back to unassigned
+unassign,can you take {name} off {t}
+unassign,delete the assignee on {t}
+unassign,{t} does not need an owner
+unassign,return {t} to the unassigned list
+set_priority,set {t} to {level}
+set_priority,set {t} to {level} priority
+set_priority,set the priority of {t} to {level}
+set_priority,change {t} to {level} priority
+set_priority,change the priority of {t} to {level}
+set_priority,make {t} {level} priority
+set_priority,make {t} {level}
+set_priority,mark {t} as {level} priority
+set_priority,mark {t} {level}
+set_priority,move {t} to {level} priority
+set_priority,raise {t} to {level} priority
+set_priority,raise the priority of {t} to {level}
+set_priority,lower the priority of {t} to {level}
+set_priority,reduce {t} to {level}
+set_priority,increase {t} to {level} priority
+set_priority,bump the priority of {t} to {level}
+set_priority,{t} is {level} priority
+set_priority,{t} is {level} priority now
+set_priority,{t} should be {level} priority
+set_priority,{t} should be {level}
+set_priority,{t} needs to be {level} priority
+set_priority,{t} is now {level}
+set_priority,give {t} a {level} priority
+set_priority,treat {t} as {level}
+set_priority,update {t} to {level} priority
+set_priority,upgrade {t} to {level}
+set_priority,downgrade {t} to {level}
+set_priority,can you make {t} {level} priority
+set_priority,i want {t} at {level} priority
+set_priority,{level} priority for {t}
+close,close {t}
+close,please close {t}
+close,close out {t}
+close,close {t} it is done
+close,resolve {t}
+close,mark {t} as closed
+close,mark {t} as done
+close,mark {t} complete
+close,set {t} to closed
+close,change the status of {t} to closed
+close,{t} is finished
+close,{t} is resolved
+close,{t} is fixed
+close,{t} is sorted now
+close,{t} is complete
+close,{t} has been resolved
+close,{t} can be marked done
+close,we are done with {t}
+close,i have finished {t}
+close,i fixed {t} so close it
+close,you can close {t}
+close,can you close {t}
+close,go ahead and close {t}
+close,shut {t}
+close,finish {t}
+close,complete {t}
+close,wrap {t} up
+close,tick {t} off
+close,the problem in {t} is solved
+close,{t} is all done
+reopen,reopen {t}
+reopen,please reopen {t}
+reopen,re open {t}
+reopen,open {t} again
+reopen,open {t} back up
+reopen,open up {t} again
+reopen,bring {t} back
+reopen,set {t} back to open
+reopen,set {t} to open again
+reopen,change {t} back to open
+reopen,mark {t} as open again
+reopen,move {t} back to open
+reopen,{t} should be open again
+reopen,{t} needs reopening
+reopen,{t} should not have been closed
+reopen,{t} was closed too early
+reopen,{t} is not fixed
+reopen,{t} is happening again
+reopen,{t} is still broken so open it again
+reopen,the problem in {t} came back
+reopen,undo closing {t}
+reopen,i closed {t} by accident
+reopen,can you reopen {t}
+reopen,we need to reopen {t}
+reopen,make {t} active again
+reopen,restart {t}
+unknown,what is the status of {t}
+unknown,who is working on {t}
+unknown,who owns {t}
+unknown,when was {t} created
+unknown,why is {t} still open
+unknown,is {t} closed
+unknown,is {t} assigned to {name}
+unknown,has {name} finished {t}
+unknown,should i close {t}
+unknown,should we assign {t} to {name}
+unknown,do not close {t}
+unknown,do not assign {t} to {name}
+unknown,do not reopen {t}
+unknown,do not change {t}
+unknown,do not make a ticket for {topic}
+unknown,show {t}
+unknown,show me {t}
+unknown,open the details of {t}
+unknown,find tickets about {topic}
+unknown,search for {topic}
+unknown,list all {level} priority tickets
+unknown,list the open tickets
+unknown,which tickets are {level} priority
+unknown,how many tickets does {name} have
+unknown,what is {name} working on
+unknown,tell me about {t}
+unknown,read out {t}
+unknown,delete {t}
+unknown,remove {t} from the list
+unknown,close all the tickets
+unknown,assign everything to {name}
+unknown,close {t} and {t}
+unknown,close {t} and assign {t} to {name}
+unknown,close {t} tomorrow
+unknown,close {t} when {name} is done
+unknown,if {name} agrees close {t}
+unknown,{name}
+unknown,{topic}
+unknown,{level}
+unknown,thank you
+unknown,thanks for watching
+unknown,okay
+unknown,hello
+unknown,hello can you hear me
+unknown,testing one two three
+unknown,stop
+unknown,cancel
+unknown,cancel that
+unknown,forget it
+unknown,i am not sure
+unknown,what can you do
+unknown,help
+unknown,what is the weather today
+unknown,play some music
+unknown,call {name}
+unknown,send an email to {name}
+unknown,book a meeting with {name}
+unknown,{name} is on leave today
+unknown,the customer is waiting
+unknown,let me check
+unknown,good morning team
+unknown,add a comment to {t}
+unknown,rename {t}
+unknown,change the title of {t}
+unknown,export the tickets
+create,we should have a ticket for {topic}
+create,open one about {topic}
+create,put {topic} on the board
+create,track {topic} as a {level} priority ticket
+create,report that {topic} needs fixing
+assign,make {name} the owner of {t}
+assign,{name} can pick up {t}
+assign,{name} is the new owner of {t}
+assign,{t} now belongs with {name}
+assign,transfer {t} to {name}
+unassign,detach {name} from {t}
+unassign,drop {name} from {t}
+unassign,{t} should have nobody on it
+unassign,{name} has left so clear {t}
+set_priority,escalate {t} to {level}
+set_priority,turn {t} into a {level} priority ticket
+set_priority,{t} can be {level} priority
+set_priority,{t} has become {level}
+close,finish off {t}
+close,{t} is taken care of
+close,{t} can be closed now
+close,nothing left to do on {t} close it
+close,consider {t} done
+reopen,undo the closing of {t}
+reopen,unclose {t}
+reopen,restore {t}
+reopen,{t} was closed by accident
+reopen,{t} is back again
+reopen,get {t} open again
+reopen,return {t} to open
+unknown,did {name} close {t}
+unknown,did we reopen {t}
+unknown,was {t} closed
+unknown,was {t} reopened
+unknown,is {t} {level} priority
+unknown,are there any {level} tickets
+unknown,does {name} have {t}
+unknown,should {name} take {t}
+unknown,should we reopen {t}
+unknown,close {t} after {name} replies
+unknown,close {t} once it is tested
+unknown,reopen {t} and close {t}
+unknown,reopen {t} if it fails
+unknown,make {t} {level} and give it to {name}
+unknown,a customer called about {t}
+unknown,{name} called
+unknown,the customer is happy
+unknown,wait a moment
+unknown,keep {t} as it is
+unknown,{t} is waiting for a reply

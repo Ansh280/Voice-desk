@@ -16,7 +16,7 @@ export default function TicketForm({ onCreate }) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="new-ticket" onSubmit={submit}>
       <h2>New ticket</h2>
       <label className="wide">
         Title

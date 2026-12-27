@@ -1,0 +1,20 @@
+# Render reads this file to set up the online version.
+services:
+  - type: web
+    name: voicedesk
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: checksPass # deploy only when the GitHub tests pass
+    healthCheckPath: /api/health
+    envVars:
+      - key: SAMPLE_TICKETS
+        value: "1"
+      - key: APP_USERNAME
+        value: guest
+      # Render asks for these two. They are never stored in Git.
+      - key: APP_PASSWORD
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

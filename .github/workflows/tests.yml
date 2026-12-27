@@ -1,0 +1,61 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r backend/requirements-dev.txt
+      - run: python -m pytest
+        working-directory: backend
+
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag voicedesk .
+      - name: It refuses to start without a password
+        run: |
+          if timeout 30 docker run --rm voicedesk; then exit 1; fi
+          docker run --rm voicedesk 2>&1 | grep "Set APP_PASSWORD"
+      - name: It starts, asks for the password and shows the sample tickets
+        run: |
+          docker run --detach --name app --publish 8000:8000 \
+            --env APP_PASSWORD=only-for-this-test --env SAMPLE_TICKETS=1 voicedesk
+          curl --fail --silent --retry 20 --retry-delay 1 --retry-all-errors localhost:8000/api/health
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' localhost:8000/)" = 401
+          curl --fail --silent --user guest:only-for-this-test localhost:8000/ | grep VoiceDesk
+          curl --fail --silent --user guest:only-for-this-test localhost:8000/api/tickets | grep "Payment failed"
+      - if: failure()
+        run: docker logs app

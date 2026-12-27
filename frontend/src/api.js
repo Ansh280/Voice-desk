@@ -19,6 +19,26 @@ async function request(path, options) {
   return body;
 }
 
+export const healthDetails = (signal) => request("/api/health/details", { signal });
+export const updateProblem = (id, data) => send("PATCH", `/api/health/problems/${id}`, data);
+
+/** Tells the server that the screen crashed. Never causes another error itself. */
+export function reportBrowserError(error, place = "") {
+  const summary = String(error?.message || error || "Unknown error").trim().slice(0, 200);
+  const data = { summary: summary || "Unknown error", place: String(place).trim().slice(0, 200) };
+  send("POST", "/api/health/browser-errors", data).catch(() => {});
+}
+
+export const speechStatus = () => request("/api/voice/status");
+export const understand = (text) => send("POST", "/api/voice/understand", { text });
+export const confirmCommand = (command) => send("POST", "/api/voice/confirm", command);
+export const transcribe = (audio) =>
+  request("/api/voice/transcribe", {
+    method: "POST",
+    headers: { "Content-Type": audio.type },
+    body: audio,
+  });
+
 const send = (method, path, data) =>
   request(path, {
     method,

@@ -1,0 +1,10 @@
+# Only what the image needs is let in, so keys and databases can't slip into it.
+*
+!backend/app
+!backend/requirements.txt
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src
+**/__pycache__
