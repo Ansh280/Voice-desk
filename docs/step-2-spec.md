@@ -26,6 +26,13 @@
 4. The heard text can be edited, and commands can be typed, so the app works without a mic.
 5. The Groq key stays on the server. Without a key, typed commands that match the rules still work.
 
+## Fixed after the first live test (27 December 2026)
+The app heard "Assign ticket 12." from a recording that didn't work. Our request to Whisper included
+example commands as a hint, and Whisper can repeat its hint when a recording is quiet or unclear.
+- The hint is gone.
+- Words are dropped when Whisper reports silence or low confidence.
+- A silent microphone is caught before anything is sent, and the button shows the voice level.
+
 ## Privacy
 Recordings go to Groq. So does the text of commands the rules can't handle. Existing tickets
 are never sent. The app doesn't save recordings.

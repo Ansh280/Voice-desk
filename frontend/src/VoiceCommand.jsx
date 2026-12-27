@@ -28,6 +28,12 @@ export default function VoiceCommand({ onDone }) {
     setMessage({ kind: "", text: "" });
   }
 
+  // The mic calls this when recording starts and if it fails, so an old proposal can't be confirmed.
+  function speechMessage(error) {
+    edit("");
+    showError(error);
+  }
+
   async function check(words) {
     edit(words);
     setBusy(true);
@@ -70,7 +76,7 @@ export default function VoiceCommand({ onDone }) {
         <input aria-label="Command" maxLength={500} value={text} disabled={busy}
           onChange={(event) => edit(event.target.value)} />
         <button disabled={busy || !text.trim()}>{busy ? "Working…" : "Check"}</button>
-        {speech && <MicButton onText={check} onError={showError} disabled={busy} />}
+        {speech && <MicButton onText={check} onError={speechMessage} disabled={busy} />}
       </form>
       {speech === false && (
         <p className="hint">Speech is off until a Groq key is added. Typing works now.</p>

@@ -28,6 +28,8 @@ button { width: auto; cursor: pointer; }
 form + .hint { margin-top: 8px; }
 .mic { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; min-width: 140px; }
 .mic.recording { background: #b3402a; border-color: #b3402a; }
+/* The bar under "Stop recording" moves with the voice, to show the mic is working. */
+.mic.recording { background-image: linear-gradient(#fff, #fff); background-repeat: no-repeat; background-position: left bottom; background-size: calc(var(--level) * 100%) 5px; }
 .proposal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 .proposal p { flex: 1 1 260px; font-weight: 600; overflow-wrap: anywhere; }
 .proposal small { display: block; font-weight: 400; }

@@ -212,12 +212,47 @@ def test_groq_failures_are_explained(reply, message):
         assert message in response.json()["detail"]
 
 
+def heard(*parts):
+    segments = [
+        {"text": text, "no_speech_prob": silence, "avg_logprob": sureness}
+        for text, silence, sureness in parts
+    ]
+    text = "".join(part["text"] for part in segments)
+    return httpx.Response(200, json={"text": text, "segments": segments})
+
+
+@pytest.mark.parametrize(
+    ("parts", "text"),
+    [
+        ([(" Assign ticket 12.", 0.85, -0.6)], ""),  # silence that Whisper filled in
+        ([(" Close ticket 12.", 0.1, -1.6)], ""),  # a guess
+        ([(" Close ticket 1.", 0.05, -0.3), (" Thank you.", 0.9, -0.8)], "Close ticket 1."),
+        ([], ""),
+    ],
+)
+def test_unclear_speech_is_not_turned_into_a_command(parts, text):
+    with with_groq(lambda request: heard(*parts)) as client:
+        response = client.post(
+            "/api/voice/transcribe", content=b"audio", headers={"content-type": "audio/webm"}
+        )
+        assert response.json() == {"text": text}
+
+
+def test_unreadable_transcription_is_explained():
+    with with_groq(lambda request: httpx.Response(200, json={"text": "hi"})) as client:
+        response = client.post(
+            "/api/voice/transcribe", content=b"audio", headers={"content-type": "audio/webm"}
+        )
+        assert response.status_code == 503
+
+
 def test_transcribe_sends_the_audio_and_returns_text():
     def reply(request):
         assert request.url.path.endswith("/audio/transcriptions")
         assert request.headers["authorization"] == "Bearer test-key"
         assert b"fake audio" in request.content and b"whisper" in request.content
-        return httpx.Response(200, json={"text": " Close ticket 1. "})
+        assert b'name="prompt"' not in request.content  # Whisper repeats it on quiet recordings
+        return heard((" Close ticket", 0.01, -0.1), (" 1. ", 0.02, -0.4))
 
     with with_groq(reply) as client:
         assert client.get("/api/voice/status").json() == {"speech": True}
